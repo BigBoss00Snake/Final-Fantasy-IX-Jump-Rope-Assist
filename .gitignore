@@ -1,0 +1,10 @@
+# built files
+/target/
+/dist/
+*.exe
+*.zip
+# a player's own results and settings
+settings.txt
+runs.csv
+presses.csv
+missed.txt

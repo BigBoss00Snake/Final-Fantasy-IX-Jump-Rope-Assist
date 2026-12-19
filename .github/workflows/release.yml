@@ -1,0 +1,34 @@
+# Builds both versions when a version tag is pushed (git tag v1.0.0 && git push origin v1.0.0) and publishes them as a release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test
+        run: |
+          cargo test
+          if ($LASTEXITCODE) { exit 1 }
+          cargo test --features steam
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Build
+        run: ./build.ps1
+      - uses: softprops/action-gh-release@v3
+        with:
+          name: Final Fantasy IX Jump Rope Assist ${{ github.ref_name }}
+          body: |
+            Shows how well your presses are timed in Final Fantasy IX's jump rope: on point, too early or too late.
+
+            - **Not an autoclicker.** It only tracks your own presses. It never presses a button or changes the game.
+            - **Steam version: cap the game at 30 FPS,** or the game loses some of your presses. The steps are in the README.
+
+            | Download | For |
+            |---|---|
+            | `FFIX-Jump-Rope-Assist-PlayStation.zip` | The US PlayStation game in DuckStation |
+            | `FFIX-Jump-Rope-Assist-Steam.zip` | The Windows game from Steam |
+          files: dist/*.zip

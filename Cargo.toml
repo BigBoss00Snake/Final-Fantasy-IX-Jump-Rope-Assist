@@ -1,0 +1,18 @@
+[package]
+name = "ffix-jump-rope-assist"
+version = "1.0.0"
+description = "Shows how well your presses are timed in Final Fantasy IX's jump rope. It only looks; it never presses."
+license = "MIT"
+edition = "2024"
+
+[features]
+# the Windows version from Steam instead of DuckStation
+steam = []
+
+[dependencies]
+eframe = "0.38.1"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Memory", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp", "Win32_Media", "Win32_UI_Input_XboxController", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.release]
+lto = "thin"
+strip = true
